@@ -1442,35 +1442,43 @@
     });
   </script>
   
-     <script>
+      <script>
     (function () {
       const params = new URLSearchParams(window.location.search);
       const sharedUrl = params.get('url');
-      if (!sharedUrl) return;
+      const sharedQuote = params.get('quote') || params.get('text');
+      const sharedTitle = params.get('title');
+      const requestedType = params.get('type');
+
+      if (!sharedUrl && !sharedQuote && !sharedTitle) return;
 
       window.addEventListener('DOMContentLoaded', () => {
-        // 1. Abrimos el modal con tu botón real
         const addBtn = document.getElementById('openAddBtnHeader');
         if (addBtn) addBtn.click();
 
-        // 2. Cambiamos el tipo a "Enlace" (si prefieres "Cita + Link", borra estas 2 líneas)
-        const linkKindBtn = document.querySelector('.kind-btn[data-kind="link"]');
-        if (linkKindBtn) linkKindBtn.click();
+        const targetKind = requestedType === 'quote' || (sharedQuote && !requestedType) ? 'quote' : 'link';
+        const kindBtn = document.querySelector(`.kind-btn[data-kind="${targetKind}"]`);
+        if (kindBtn) kindBtn.click();
 
-        // 3. Rellenamos tu campo real de URL
         const urlInput = document.getElementById('itemUrl');
-        if (urlInput) {
-          urlInput.value = sharedUrl;
+        if (urlInput && sharedUrl) urlInput.value = sharedUrl;
+
+        const titleInput = document.getElementById('itemTitle');
+        if (titleInput && sharedTitle) titleInput.value = sharedTitle;
+
+        const editor = document.getElementById('itemContentEditor');
+        if (editor && sharedQuote) {
+          editor.innerHTML = `<p>${sharedQuote.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>`;
         }
 
-        // 4. Ponemos el foco en el título para que solo tengas que escribirlo
-        const titleInput = document.getElementById('itemTitle');
-        if (titleInput) titleInput.focus();
+        const focusTarget = targetKind === 'quote'
+          ? document.getElementById('itemAuthor')
+          : document.getElementById('itemTitle');
+        if (focusTarget) focusTarget.focus();
 
-        // 5. Limpiamos la barra de direcciones
         history.replaceState({}, '', window.location.pathname);
       });
     })();
-  </script>   
+  </script>
 </body>
 </html>

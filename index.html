@@ -1441,5 +1441,23 @@
       });
     });
   </script>
+  <script>
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    const sharedUrl = params.get('url');
+    if (!sharedUrl) return;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const urlInput = document.querySelector('input[type="url"], input[name*="url" i], #url, #cardUrl');
+      const addBtn = document.querySelector('[data-open-add], #openAddModal, .add-btn');
+      if (addBtn) addBtn.click();
+      if (urlInput) {
+        urlInput.value = sharedUrl;
+        urlInput.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      history.replaceState({}, '', window.location.pathname);
+    });
+  })();
+</script>
 </body>
 </html>

@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Alba — Santuario & Moodboard Personal</title>
+  <meta name="theme-color" content="#F7F5F0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Alba" />
+
+  <!-- Fuentes: Newsreader (serif editorial para citas/textos) + Inter (sans limpia para UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+          colors: {
+            stoneBg: '#F7F5F0',
+            stoneSurface: '#FDFCF9',
+            stoneBorder: '#E8E4DC',
+            stoneInk: '#2B2825',
+            stoneMuted: '#78726A',
+            darkBg: '#1C1A18',
+            darkSurface: '#25221F',
+            darkBorder: '#36322D',
+            darkInk: '#F0ECE4',
+            darkMuted: '#9F988E',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Configuración base y transiciones cálidas */
+    body {
+      background-color: #F7F5F0;
+      color: #2B2825;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+    html.dark body {
+      background-color: #1C1A18;
+      color: #F0ECE4;
+    }
+
+    /* Layout Masonry fluido y elegante usando CSS Columns */
+    .masonry-grid {
+      column-count: 1;
+      column-gap: 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .masonry-grid {
+        column-count: 2;
+        column-gap: 1.35rem;
+      }
+    }
+    @media (min-width: 1024px) {
+      .masonry-grid {
+        column-count: 3;
+        column-gap: 1.5rem;
+      }
+    }
+    @media (min-width: 1400px) {
+      .masonry-grid {
+        column-count: 4;
+        column-gap: 1.65rem;
+      }
+    }
+
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1.35rem;
+      display: inline-block;
+      width: 100%;
+    }
+
+    /* Microinteracción suave en tarjetas */
+    .alba-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+    }
+    .alba-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px -12px rgba(43, 40, 37, 0.12);
+    }
+    html.dark .alba-card:hover {
+      box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Scrollbars discretas */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Estilos para contenido enriquecido en textos y citas */
+    .rich-content ul {
+      list-style-type: disc;
+      padding-left: 1.25rem;
+      margin-top: 0.4rem;
+      margin-bottom: 0.4rem;
+    }
+    .rich-content ol {
+      list-style-type: decimal;
+      padding-left: 1.25rem;
+      margin-top: 0.4rem;
+      margin-bottom: 0.4rem;
+    }
+    .rich-content p {
+      margin-bottom: 0.45rem;
+    }
+    .rich-content p:last-child {
+      margin-bottom: 0;
+    }
+    .rich-content strong, .rich-content b {
+      font-weight: 600;
+    }
+    .rich-content em, .rich-content i {
+      font-style: italic;
+    }
+
+    /* Animaciones suaves para modales y toasts */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Placeholder para contenteditable */
+    [contenteditable="true"]:empty:before {
+      content: attr(data-placeholder);
+      color: #9F988E;
+      pointer-events: none;
+      display: block;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#E6DFD3] selection:text-[#2B2825] dark:selection:bg-[#463F37] dark:selection:text-[#F0ECE4]">
+
+  <!-- ================= HEADER / NAVEGACIÓN SUPERIOR ================= -->
+  <header class="sticky top-0 z-30 border-b border-stoneBorder/80 bg-stoneBg/85 backdrop-blur-md dark:border-darkBorder/80 dark:bg-darkBg/85">
+    <div class="mx-auto max-w-[1520px] px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between gap-3">
+
+        <!-- Identidad / Logo -->
+        <button id="brandResetBtn" class="group flex items-center gap-2.5 text-left focus:outline-none" title="Ver todo el tablero">
+          <div class="flex h-8 w-8 items-center justify-center rounded-full bg-[#2B2825] text-[#F7F5F0] transition-transform duration-300 group-hover:scale-105 dark:bg-[#F0ECE4] dark:text-[#1C1A18]">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="5"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-serif text-xl font-medium tracking-tight">Alba</span>
+            <span class="hidden text-[11px] uppercase tracking-[0.14em] text-stoneMuted sm:block dark:text-darkMuted">Santuario personal</span>
+          </div>
+        </button>
+
+        <!-- Barra de búsqueda instantánea (Desktop / Tablet) -->
+        <div class="relative hidden flex-1 max-w-md md:block">
+          <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stoneMuted dark:text-darkMuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5" stroke-linecap="round"></path>
+          </svg>
+          <input
+            id="searchInputDesktop"
+            type="text"
+            placeholder="Buscar títulos, citas, autores o #etiquetas..."
+            class="w-full rounded-full border border-stoneBorder bg-stoneSurface py-2 pl-10 pr-4 text-sm text-stoneInk placeholder:text-stoneMuted/80 focus:border-[#B6ADA0] focus:outline-none focus:ring-2 focus:ring-[#E5DDD0] dark:border-darkBorder dark:bg-darkSurface dark:text-darkInk dark:placeholder:text-darkMuted/80 dark:focus:border-[#6A6258] dark:focus:ring-[#3A352F]"
+          />
+        </div>
+
+        <!-- Acciones derechas -->
+        <div class="flex items-center gap-2">
+          <!-- Botón gestión / copia de seguridad -->
+          <button
+            id="openManageBtn"
+            class="flex h-9 items-center gap-1.5 rounded-full border border-stoneBorder bg-stoneSurface px-3 text-xs font-medium text-stoneInk transition hover:bg-[#EFECE6] dark:border-darkBorder dark:bg-darkSurface dark:text-darkInk dark:hover:bg-[#312D28]"
+            title="Copia de seguridad y gestión de datos"
+          >
+            <svg class="h-4 w-4 text-stoneMuted dark:text-darkMuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span class="hidden sm:inline">Gestión</span>
+          </button>
+
+          <!-- Toggle Modo Oscuro Cálido -->
+          <button
+            id="themeToggleBtn"
+            class="flex h-9 w-9 items-center justify-center rounded-full border border-stoneBorder bg-stoneSurface text-stoneMuted transition hover:text-stoneInk dark:border-darkBorder dark:bg-darkSurface dark:text-darkMuted dark:hover:text-darkInk"
+            title="Cambiar entre modo claro y oscuro cálido"
+            aria-label="Cambiar tema"
+          >
+            <svg id="themeIconSun" class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke-linecap="round"></path>
+            </svg>
+            <svg id="themeIconMoon" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </button>
+
+          <!-- Botón principal + Añadir (Desktop / Tablet) -->
+          <button
+            id="openAddBtnHeader"
+            class="hidden h-9 items-center gap-1.5 rounded-full bg-[#2B2825] px-4 text-xs font-medium text-[#F7F5F0] shadow-sm transition hover:bg-[#3F3B36] active:scale-[0.98] sm:flex dark:bg-[#F0ECE4] dark:text-[#1C1A18] dark:hover:bg-[#E2DCD1]"
+          >
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 5v14M5 12h14" stroke-linecap="round"></path>
+            </svg>
+            <span>Añadir</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de búsqueda móvil -->
+      <div class="pb-3 md:hidden">
+        <div class="relative">
+          <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stoneMuted dark:text-darkMuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5" stroke-linecap="round"></path>
+          </svg>
+          <input
+            id="searchInputMobile"
+            type="text"
+            placeholder="Buscar en tu tablero..."
+            class="w-full rounded-full border border-stoneBorder bg-stoneSurface py-2 pl-10 pr-4 text-sm text-stoneInk placeholder:text-stoneMuted/80 focus:border-[#B6ADA0] focus:outline-none dark:border-darkBorder dark:bg-darkSurface dark:text-darkInk dark:placeholder:text-darkMuted/80"
+          />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= CONTENIDO PRINCIPAL ================= -->
+  <main class="mx-auto max-w-[1520px] px-4 pb-28 pt-5 sm:px-6 lg:px-8">
+
+    <!-- Panel de filtros: Tipos + Colecciones + Contador -->
+    <section class="mb-6 space-y-3.5">
+      <!-- Fila 1: Colecciones -->
+      <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" id="collectionFilterBar">
+          <!-- Rellenado dinámicamente -->
+        </div>
+
+        <div class="flex items-center justify-between gap-3 text-xs text-stoneMuted lg:justify-end dark:text-darkMuted">
+          <span id="resultsCount">0 elementos</span>
+          <button id="clearFiltersBtn" class="hidden rounded-full border border-stoneBorder px-2.5 py-1 text-[11px] font-medium text-stoneInk transition hover:bg-[#EFECE6] dark:border-darkBorder dark:text-darkInk dark:hover:bg-[#312D28]">
+            Limpiar filtros
+          </button>
+        </div>
+      </div>
+
+      <!-- Fila 2: Filtros por tipo + etiquetas -->
+      <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar" id="typeFilterBar">
+          <button data-type="all" class="type-pill rounded-full px-3.5 py-1.5 text-xs font-medium transition">Todo</button>
+          <button data-type="photo" class="type-pill rounded-full px-3.5 py-1.5 text-xs font-medium transition">Fotos</button>
+          <button data-type="link" class="type-pill rounded-full px-3.5 py-1.5 text-xs font-medium transition">Enlaces</button>
+          <button data-type="quote" class="type-pill rounded-full px-3.5 py-1.5 text-xs font-medium transition">Citas con link</button>
+          <button data-type="note" class="type-pill rounded-full px-3.5 py-1.5 text-xs font-medium transition">Textos sueltos</button>
+        </div>
+
+        <!-- Tags populares -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar" id="tagsFilterBar">
+          <!-- Rellenado dinámicamente -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Tablero Moodboard (Masonry) -->
+    <section id="boardGrid" class="masonry-grid" aria-label="Tablero moodboard de inspiración">
+      <!-- Tarjetas generadas dinámicamente -->
+    </section>
+
+    <!-- Estado vacío -->
+    <section id="emptyState" class="hidden flex-col items-center justify-center rounded-3xl border border-dashed border-stoneBorder bg-stoneSurface/60 px-6 py-20 text-center dark:border-darkBorder dark:bg-darkSurface/40">
+      <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#EFECE6] text-stoneMuted dark:bg-[#312D28] dark:text-darkMuted">
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M12 3v3m0 12v3M3 12h3m12 0h3" stroke-linecap="round"></path>
+          <circle cx="12" cy="12" r="4"></circle>
+        </svg>
+      </div>
+      <h2 class="font-serif text-2xl font-normal">Nada por aquí todavía</h2>
+      <p class="mt-2 max-w-sm text-sm text-stoneMuted dark:text-darkMuted">
+        No hay tarjetas que coincidan con tu búsqueda o filtro actual. Puedes limpiar los filtros o añadir una nueva pieza de inspiración.
+      </p>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+        <button id="emptyResetBtn" class="rounded-full border border-stoneBorder bg-stoneSurface px-4 py-2 text-xs font-medium transition hover:bg-[#EFECE6] dark:border-darkBorder dark:bg-darkSurface dark:hover:bg-[#312D28]">
+          Ver todo el tablero
+        </button>
+        <button id="emptyAddBtn" class="rounded-full bg-[#2B2825] px-4 py-2 text-xs font-medium text-[#F7F5F0] transition hover:bg-[#3F3B36] dark:bg-[#F0ECE4] dark:text-[#1C1A18]">
+          + Añadir tarjeta
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= BOTÓN FLOTANTE MÓVIL / IPAD ================= -->
+  <button
+    id="openAddBtnFab"
+    class="fixed bottom-6 right-5 z-30 flex h-14 items-center gap-2 rounded-full bg-[#2B2825] px-5 text-sm font-medium text-[#F7F5F0] shadow-lg shadow-black/15 transition hover:scale-[1.03] active:scale-[0.97] sm:hidden dark:bg-[#F0ECE4] dark:text-[#1C1A18]"
+    aria-label="Añadir nueva inspiración"
+  >
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <path d="M12 5v14M5 12h14" stroke-linecap="round"></path>
+    </svg>
+    <span>Añadir</span>
+  </button>
+
+  <!-- ================= MODAL: AÑADIR / EDITAR TARJETA ================= -->
+  <div id="itemModal" class="fixed inset-0 z-50 hidden items-end justify-center bg-[#1C1A18]/45 p-0 backdrop-blur-[2px] sm:items-center sm:p-4">
+    <div class="animate-fade-up flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl border border-stoneBorder bg-stoneSurface shadow-2xl sm:rounded-3xl dark:border-darkBorder dark:bg-darkSurface">
+
+      <!-- Cabecera del modal -->
+      <div class="flex items-center justify-between border-b border-stoneBorder/80 px-5 py-4 dark:border-darkBorder/80">
+        <div>
+          <h2 id="itemModalTitle" class="font-serif text-xl font-medium">Añadir al tablero</h2>
+          <p class="text-xs text-stoneMuted dark:text-darkMuted">Captura rápida para tu santuario personal</p>
+        </div>
+        <button id="closeItemModalBtn" class="flex h-8 w-8 items-center justify-center rounded-full text-stoneMuted transition hover:bg-[#EFECE6] hover:text-stoneInk dark:text-darkMuted dark:hover:bg-[#312D28] dark:hover:text-darkInk" aria-label="Cerrar">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Formulario scrollable -->
+      <form id="itemForm" class="flex-1 space-y-5 overflow-y-auto px-5 py-5">
+        <input type="hidden" id="editItemId" value="" />
+
+        <!-- Selector de tipo de tarjeta -->
+        <div>
+          <label class="mb-2 block text-[11px] font-medium uppercase tracking-[0.12em] text-stoneMuted dark:text-darkMuted">Tipo de tarjeta</label>
+          <div class="grid grid-cols-2 gap-2 sm:grid-cols-4" id="modalTypeSelector">
+            <button type="button" data-kind="photo" class="kind-btn flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-medium transition">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg>
+              Foto
+            </button>
+            <button type="button" data-kind="link" class="kind-btn flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-medium transition">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+              Enlace
+            </button>
+            <button type="button" data-kind="quote" class="kind-btn flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-medium transition">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.75-2-2-2H4c-1.25 0-2 .75-2 2v6c0 1.25.75 2 2 2h3c0 3-1 5-4 6m11 0c3 0 7-1 7-8V5c0-1.25-.75-2-2-2h-4c-1.25 0-2 .75-2 2v6c0 1.25.75 2 2 2h3c0 3-1 5-4 6"></path></svg>
+              Cita + Link
+            </button>
+            <button type="button" data-kind="note" class="kind-btn flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-medium transition">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"></path></svg>
+              Texto
+            </button>
+          </div>
+        </div>
+
+        <!-- Campo: Título completo -->
+        <div id="fieldTitleWrap">
+          <label for="itemTitle" class="mb-1.5 block text-xs font-medium text-stoneMuted dark:text-darkMuted">Título completo (no se recortará)</label>
+          <input
+            id="itemTitle"
+            type="text"
+            placeholder="Ej. Elogio de la sombra o el título íntegro del artículo..."
+            class="w-full rounded-xl border border-stoneBorder bg-white/70 px-3.5 py-2.5 text-sm text-stoneInk focus:border-[#A89F91] focus:outline-none dark:border-darkBorder dark:bg-darkBg/60 dark:text-darkInk"
+          />
+        </div>
+
+        <!-- Campo: URL -->
+        <div id="fieldUrlWrap">
+          <label for="itemUrl" class="mb-1.5 block text-xs font-medium text-stoneMuted dark:text-darkMuted">URL / Enlace de referencia <span class="font-normal opacity-75">(opcional en citas)</span></label>
+          <input
+            id="itemUrl"
+            type="url"
+            placeholder="https://..."
+            class="w-full rounded-xl border border-stoneBorder bg-white/70 px-3.5 py-2.5 text-sm text-stoneInk focus:border-[#A89F91] focus:outline-none dark:border-darkBorder dark:bg-darkBg/60 dark:text-darkInk"
+          />
+        </div>
+
+        <!-- Campo: Imagen (Subir archivo o URL) -->
+        <div id="fieldImageWrap" class="space-y-2.5">
+          <label class="block text-xs font-medium text-stoneMuted dark:text-darkMuted">Imagen (puedes subir desde tu iPad/móvil o pegar una URL)</label>
+          <div class="flex flex-col gap-2.5 sm:flex-row">
+            <input
+              id="itemImageUrl"
+              type="url"
+              placeholder="https://imagen.jpg"
+              class="flex-1 rounded-xl border border-stoneBorder bg-white/70 px-3.5 py-2.5 text-sm text-stoneInk focus:border-[#A89F91] focus:outline-none dark:border-darkBorder dark:bg-darkBg/60 dark:text-darkInk"
+            />
+            <label class="flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-stoneBorder bg-[#EFECE6] px-4 py-2.5 text-xs font-medium text-stoneInk transition hover:bg-[#E5E0D7] dark:border-darkBorder dark:bg-[#312D28] dark:text-darkInk dark:hover:bg-[#3C3731]">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <span>Subir foto</span>
+              <input id="itemImageFile" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+          <!-- Previsualización -->
+          <div id="imagePreviewWrap" class="hidden relative overflow-hidden rounded-2xl border border-stoneBorder dark:border-darkBorder">
+            <img id="imagePreview" src="" alt="Previsualización" class="max-h-52 w-full object-cover" />
+            <button type="button" id="removeImageBtn" class="absolute right-2 top-2 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm hover:bg-black/80">
+              Quitar
+            </button>
+          </div>
+        </div>
+
+        <!-- Campo: Autor / Libro (para citas) -->
+        <div id="fieldAuthorWrap">
+          <label for="itemAuthor" class="mb-1.5 block text-xs font-medium text-stoneMuted dark:text-darkMuted">Autor / Libro / Fuente</label>
+          <input
+            id="itemAuthor"
+            type="text"
+            placeholder="Ej. Jun'ichirō Tanizaki — El elogio de la sombra"
+            class="w-full rounded-xl border border-stoneBorder bg-white/70 px-3.5 py-2.5 text-sm text-stoneInk focus:border-[#A89F91] focus:outline-none dark:border-darkBorder dark:bg-darkBg/60 dark:text-darkInk"
+          />
+        </div>
+
+        <!-- Campo: Editor enriquecido para Cita / Texto / Nota -->
+        <div>
+          <div class="mb-1.5 flex items-center justify-between">
+            <label id="contentLabel" class="text-xs font-medium text-stoneMuted dark:text-darkMuted">Cita o texto</label>
+            <!-- Barra de formato minimalista -->
+            <div class="flex items-center gap-1 rounded-lg border border-stoneBorder bg-white/70 p-0.5 dark:border-darkBorder dark:bg-darkBg/60">
+              <button type="button" data-cmd="bold" class="fmt-btn rounded px-2 py-0.5 text-xs font-semibold hover:bg-[#EFECE6] dark:hover:bg-[#312D28]" title="Negrita">B</button>
+              <button type="button" data-cmd="italic" class="fmt-btn rounded px-2 py-0.5 font-serif text-xs italic hover:bg-[#EFECE6] dark:hover:bg-[#312D28]" title="Cursiva">I</button>
+              <button type="button" data-cmd="insertUnorderedList" class="fmt-btn rounded px-2 py-0.5 text-xs hover:bg-[#EFECE6] dark:hover:bg-[#312D28]" title="Lista">• Lista</button>
+            </div>
+          </div>
+          <div
+            id="itemContentEditor"
+            contenteditable="true"
+            data-placeholder="Escribe o pega aquí la cita, reflexión o nota que quieras guardar..."
+            class="rich-content min-h-[120px] w-full rounded-xl border border-stoneBorder bg-white/70 px-3.5 py-3 font-serif text-base leading-relaxed text-stoneInk focus:border-[#A89F91] focus:outline-none dark:border-darkBorder dark:bg-darkBg/60 dark:text-darkInk"
+          ></div>
+        </div>
+
+        <!-- Campo: Comentario personal (para citas con link) -->
+        <div id="fieldNoteWrap">
+          <label for="itemNote" class="mb-1.5 block text-xs font-medium text-stoneMuted dark:text-darkMuted">Tu apunte o sensación <span class="font-normal opacity-75">(opcional)</span></label>
+          <textarea
+            id="itemNote"
+            rows="2"
+            placeholder="¿Por qué te ha gustado o qué idea te recordó?"
+            class="w-full rounded-xl border border-stoneBorder bg-white/70 px-3.5 py-2 text-sm text-stoneInk focus:border-[#A89F91] focus:outline-none dark:border-darkBorder dark:bg-darkBg/60 dark:text-darkInk"
+          ></textarea>
+        </div>
+
+        <!-- Selector de tono pastel sutil (para citas y textos) -->
+        <div id="fieldToneWrap">
+          <label class="mb-2 block text-xs font-medium text-stoneMuted dark:text-darkMuted">Tono de la tarjeta</label>
+          <div class="flex flex-wrap items-center gap-2.5" id="toneSelector">
+            <button type="button" data-tone="cream" class="tone-dot h-7 w-7 rounded-full border border-stoneBorder bg-[#FDFCF9] ring-offset-2 transition" title="Crema"></button>
+            <button type="button" data-tone="linen" class="tone-dot h-7 w-7 rounded-full border border-[#DFD8CA] bg-[#F3EFE6] ring-offset-2 transition" title="Lino"></button>
+            <button type="button" data-tone="sage" class="tone-dot h-7 w-7 rounded-full border border-[#C9D3C7] bg-[#E7ECE5] ring-offset-2 transition" title="Salvia"></button>
+            <button type="button" data-tone="clay" class="tone-dot h-7 w-7 rounded-full border border-[#DFCCC3] bg-[#F2E7E1] ring-offset-2 transition" title="Arcilla"></button>
+            <button type="button" data-tone="mist" class="tone-dot h-7 w-7 rounded-full border border-[#CAD3DC] bg-[#E6ECF2] ring-offset-2 transition" title="Niebla"></button>
+          </div>
+        </div>
+
+        <!-- Colección y etiquetas -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="itemCollection" class="mb-1.5 block text-xs font-medium text-stoneMuted dark:text-darkMuted">Colección / Carpeta</label>
+            <select
+              id="itemCollection"
+              class="w-full rounded-xl border border-stoneBorder bg-white/70 px-3.5 py-2.5 text-sm text-stoneInk focus:border-[#A89F91] focus:outline-none dark:border-darkBorder dark:bg-darkBg/60 dark:text-darkInk"
+            >
+              <!-- Opciones dinámicas -->
+            </select>
+          </div>
+          <div>
+            <label for="itemTags" class="mb-1.5 block text-xs font-medium text-stoneMuted dark:text-darkMuted">Etiquetas (separadas por comas)</label>
+            <input
+              id="itemTags"
+              type="text"
+              placeholder="diseño, calma, arquitectura"
+              class="w-full rounded-xl border border-stoneBorder bg-white/70 px-3.5 py-2.5 text-sm text-stoneInk focus:border-[#A89F91] focus:outline-none dark:border-darkBorder dark:bg-darkBg/60 dark:text-darkInk"
+            />
+          </div>
+        </div>
+      </form>
+
+      <!-- Footer acciones -->
+      <div class="flex items-center justify-end gap-2.5 border-t border-stoneBorder/80 bg-stoneBg/60 px-5 py-3.5 dark:border-darkBorder/80 dark:bg-darkBg/40">
+        <button type="button" id="cancelItemModalBtn" class="rounded-full border border-stoneBorder px-4 py-2 text-xs font-medium text-stoneInk transition hover:bg-[#EFECE6] dark:border-darkBorder dark:text-darkInk dark:hover:bg-[#312D28]">
+          Cancelar
+        </button>
+        <button type="submit" form="itemForm" class="rounded-full bg-[#2B2825] px-5 py-2 text-xs font-medium text-[#F7F5F0] transition hover:bg-[#3F3B36] dark:bg-[#F0ECE4] dark:text-[#1C1A18]">
+          Guardar en el tablero
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: DETALLE / LECTURA EN CALMA ================= -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-end justify-center bg-[#1C1A18]/50 p-0 backdrop-blur-[2px] sm:items-center sm:p-6">
+    <div class="animate-fade-up flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl border border-stoneBorder bg-stoneSurface shadow-2xl sm:rounded-3xl dark:border-darkBorder dark:bg-darkSurface">
+      <div class="flex items-center justify-between border-b border-stoneBorder/70 px-5 py-3.5 dark:border-darkBorder/70">
+        <div class="flex items-center gap-2 text-xs text-stoneMuted dark:text-darkMuted" id="detailMetaTop"></div>
+        <button id="closeDetailModalBtn" class="flex h-8 w-8 items-center justify-center rounded-full text-stoneMuted transition hover:bg-[#EFECE6] hover:text-stoneInk dark:text-darkMuted dark:hover:bg-[#312D28] dark:hover:text-darkInk">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div id="detailContentBody" class="flex-1 overflow-y-auto px-6 py-6">
+        <!-- Rellenado dinámicamente -->
+      </div>
+
+      <div class="flex items-center justify-between border-t border-stoneBorder/70 bg-stoneBg/50 px-5 py-3.5 dark:border-darkBorder/70 dark:bg-darkBg/40">
+        <button id="detailDeleteBtn" class="rounded-full px-3 py-1.5 text-xs font-medium text-[#A44A3F] transition hover:bg-[#A44A3F]/10">
+          Eliminar
+        </button>
+        <div class="flex items-center gap-2">
+          <button id="detailEditBtn" class="rounded-full border border-stoneBorder bg-stoneSurface px-4 py-1.5 text-xs font-medium text-stoneInk transition hover:bg-[#EFECE6] dark:border-darkBorder dark:bg-darkSurface dark:text-darkInk dark:hover:bg-[#312D28]">
+            Editar tarjeta
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: GESTIÓN / COPIA DE SEGURIDAD ================= -->
+  <div id="manageModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1C1A18]/45 p-4 backdrop-blur-[2px]">
+    <div class="animate-fade-up w-full max-w-md overflow-hidden rounded-3xl border border-stoneBorder bg-stoneSurface shadow-2xl dark:border-darkBorder dark:bg-darkSurface">
+      <div class="flex items-center justify-between border-b border-stoneBorder/80 px-5 py-4 dark:border-darkBorder/80">
+        <div>
+          <h2 class="font-serif text-xl font-medium">Gestión & Respaldo</h2>
+          <p class="text-xs text-stoneMuted dark:text-darkMuted">Tus datos viven en tu dispositivo y siempre son tuyos</p>
+        </div>
+        <button id="closeManageModalBtn" class="flex h-8 w-8 items-center justify-center rounded-full text-stoneMuted transition hover:bg-[#EFECE6] dark:hover:bg-[#312D28]">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-4 px-5 py-5">
+        <div class="rounded-2xl border border-stoneBorder bg-stoneBg/70 p-4 dark:border-darkBorder dark:bg-darkBg/50">
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-stoneMuted dark:text-darkMuted">Tarjetas guardadas</span>
+            <span id="statsTotalCards" class="font-medium">0</span>
+          </div>
+          <div class="mt-2 flex items-center justify-between text-sm">
+            <span class="text-stoneMuted dark:text-darkMuted">Almacenamiento</span>
+            <span class="text-xs font-medium text-emerald-700 dark:text-emerald-400">Local (localStorage)</span>
+          </div>
+        </div>
+
+        <button id="exportJsonBtn" class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#2B2825] px-4 py-3 text-xs font-medium text-[#F7F5F0] transition hover:bg-[#3F3B36] dark:bg-[#F0ECE4] dark:text-[#1C1A18]">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          Exportar copia de seguridad (.json)
+        </button>
+
+        <label class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-stoneBorder bg-stoneSurface px-4 py-3 text-xs font-medium text-stoneInk transition hover:bg-[#EFECE6] dark:border-darkBorder dark:bg-darkSurface dark:text-darkInk dark:hover:bg-[#312D28]">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          Importar copia de seguridad (.json)
+          <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
+        </label>
+
+        <div class="pt-1 text-center">
+          <button id="restoreDemoBtn" class="text-xs text-stoneMuted underline underline-offset-4 transition hover:text-stoneInk dark:text-darkMuted dark:hover:text-darkInk">
+            Restaurar ejemplos iniciales
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOAST DE CONFIRMACIÓN ================= -->
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 z-[60] -translate-x-1/2 translate-y-4 rounded-full bg-[#2B2825] px-4 py-2 text-xs font-medium text-[#F7F5F0] opacity-0 shadow-lg transition-all duration-300 dark:bg-[#F0ECE4] dark:text-[#1C1A18]">
+    Guardado
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN INICIAL Y DATOS DE EJEMPLO
+    // =========================================================================
+    const STORAGE_KEY = 'alba_moodboard_items_v1';
+    const THEME_KEY = 'alba_theme_v1';
+
+    const COLLECTIONS = [
+      'Inbox / Sin clasificar',
+      'Diseño & Espacio',
+      'Lecturas',
+      'Vida & Calma'
+    ];
+
+    // Paletas suaves para tarjetas de citas y textos
+    const TONE_CLASSES = {
+      cream: 'bg-[#FDFCF9] border-stoneBorder dark:bg-[#25221F] dark:border-darkBorder',
+      linen: 'bg-[#F3EFE6] border-[#E4DDD0] dark:bg-[#2D2823] dark:border-[#3E372F]',
+      sage:  'bg-[#E7ECE5] border-[#D3DDD0] dark:bg-[#232A24] dark:border-[#343E35]',
+      clay:  'bg-[#F2E7E1] border-[#E2D0C7] dark:bg-[#2D2421] dark:border-[#40332E]',
+      mist:  'bg-[#E6ECF2] border-[#D2DCE5] dark:bg-[#21272E] dark:border-[#313B45]'
+    };
+
+    const TYPE_LABELS = {
+      photo: 'Foto',
+      link: 'Enlace',
+      quote: 'Cita con link',
+      note: 'Texto suelto'
+    };
+
+    // 9 tarjetas de ejemplo cuidadas en español para que Alba nazca viva
+    const DEMO_ITEMS = [
+      {
+        id: 'alba-1',
+        type: 'quote',
+        title: 'Sobre la belleza de la penumbra en la vida cotidiana',
+        author: 'Jun’ichirō Tanizaki — El elogio de la sombra',
+        url: 'https://es.wikipedia.org/wiki/El_elogio_de_la_sombra',
+        content: '«La belleza no reside en los objetos mismos, sino en los juegos de luz y sombra que producen al encontrarse unos con otros.»',
+        note: 'Recordar esto cuando diseñe espacios o interfaces: el aire y el descanso visual dicen tanto como el contenido.',
+        tone: 'linen',
+        collection: 'Lecturas',
+        tags: ['estética', 'luz', 'libros'],
+        createdAt: Date.now() - 1000 * 60 * 60 * 24 * 6
+      },
+      {
+        id: 'alba-2',
+        type: 'photo',
+        title: 'Luz de mañana sobre cerámica y madera natural',
+        imageUrl: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80',
+        content: 'Combinación de tonos piedra, textiles de lino crudo y formas orgánicas.',
+        collection: 'Diseño & Espacio',
+        tags: ['interiores', 'calma', 'texturas'],
+        createdAt: Date.now() - 1000 * 60 * 60 * 24 * 5
+      },
+      {
+        id: 'alba-3',
+        type: 'link',
+        title: 'Por qué los jardines digitales se sienten más humanos que las redes sociales tradicionales',
+        url: 'https://maggieappleton.com/garden-history',
+        imageUrl: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80',
+        content: 'Un ensayo precioso sobre cultivar ideas sin prisa, lejos de la cronología frenética y los algoritmos.',
+        collection: 'Lecturas',
+        tags: ['internet-lento', 'ensayo', 'ideas'],
+        createdAt: Date.now() - 1000 * 60 * 60 * 24 * 4
+      },
+      {
+        id: 'alba-4',
+        type: 'note',
+        title: 'Pequeños rituales de domingo',
+        content: '<ul><li>Abrir las ventanas aunque haga frío diez minutos.</li><li>Preparar café despacio sin mirar el teléfono.</li><li>Releer un par de citas guardadas en este tablero y subrayar lo que siga resonando.</li></ul>',
+        tone: 'sage',
+        collection: 'Vida & Calma',
+        tags: ['rituales', 'domingo', 'calma'],
+        createdAt: Date.now() - 1000 * 60 * 60 * 24 * 3.5
+      },
+      {
+        id: 'alba-5',
+        type: 'photo',
+        title: 'Arquitectura silenciosa y sombras geométricas',
+        imageUrl: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80',
+        content: 'Paleta de yeso cálido y luz rasante.',
+        collection: 'Diseño & Espacio',
+        tags: ['arquitectura', 'luz', 'minimalismo'],
+        createdAt: Date.now() - 1000 * 60 * 60 * 24 * 3
+      },
+      {
+        id: 'alba-6',
+        type: 'quote',
+        title: 'Atención como forma de generosidad',
+        author: 'Simone Weil',
+        url: 'https://es.wikipedia.org/wiki/Simone_Weil',
+        content: '«La atención es la forma más rara y pura de generosidad.»',
+        note: 'Lo pienso mucho al leer sin interrupciones y al escuchar a la gente que quiero.',
+        tone: 'mist',
+        collection: 'Vida & Calma',
+        tags: ['atención', 'filosofía', 'citas'],
+        createdAt: Date.now() - 1000 * 60 * 60 * 24 * 2
+      },
+      {
+        id: 'alba-7',
+        type: 'link',
+        title: 'El arte de diseñar objetos cotidianos que envejecen con gracia',
+        url: 'https://www.vitra.com/es-es/magazine',
+        imageUrl: 'https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=900&q=80',
+        content: 'Materiales nobles, proporciones honestas y funcionalidad que no necesita gritar para destacar.',
+        collection: 'Diseño & Espacio',
+        tags: ['producto', 'diseño', 'materiales'],
+        createdAt: Date.now() - 1000 * 60 * 60 * 24 * 1.5
+      },
+      {
+        id: 'alba-8',
+        type: 'note',
+        title: 'Idea de cuaderno',
+        content: '<p>Guardar cosas no es acumular por miedo a olvidar; es construir un <em>archivo afectivo</em> de aquello que te hizo detenerte cinco segundos.</p>',
+        tone: 'clay',
+        collection: 'Inbox / Sin clasificar',
+        tags: ['reflexión', 'archivo'],
+        createdAt: Date.now() - 1000 * 60 * 60 * 12
+      },
+      {
+        id: 'alba-9',
+        type: 'photo',
+        title: 'Cuaderno abierto, luz filtrada y calma de tarde',
+        imageUrl: 'https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=900&q=80',
+        content: 'Inspiración para el ritmo visual de mis lecturas.',
+        collection: 'Lecturas',
+        tags: ['lectura', 'calma'],
+        createdAt: Date.now() - 1000 * 60 * 60 * 5
+      }
+    ];
+
+    // Estado de la aplicación
+    let state = {
+      items: [],
+      activeCollection: 'Todas',
+      activeType: 'all',
+      activeTag: null,
+      searchQuery: '',
+      modalKind: 'quote',
+      modalTone: 'cream',
+      uploadedImageData: null,
+      detailItemId: null
+    };
+
+    // =========================================================================
+    // UTILIDADES
+    // =========================================================================
+    function saveItems() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.items));
+      } catch (e) {
+        showToast('Espacio local lleno. Exporta una copia JSON.');
+      }
+    }
+
+    function loadItems() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            state.items = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        // Si falla el parseo, restauramos demo
+      }
+      state.items = [...DEMO_ITEMS];
+      saveItems();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function stripHtml(html) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html || '';
+      return tmp.textContent || tmp.innerText || '';
+    }
+
+    function getDomain(url) {
+      try {
+        const u = new URL(url);
+        return u.hostname.replace(/^www\./, '');
+      } catch {
+        return url;
+      }
+    }
+
+    function formatDate(ts) {
+      try {
+        return new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short' }).format(new Date(ts));
+      } catch {
+        return '';
+      }
+    }
+
+    // =========================================================================
+    // TEMA CLARO / OSCURO CÁLIDO
+    // =========================================================================
+    function applyTheme(theme) {
+      const html = document.documentElement;
+      const sun = document.getElementById('themeIconSun');
+      const moon = document.getElementById('themeIconMoon');
+      if (theme === 'dark') {
+        html.classList.add('dark');
+        sun.classList.remove('hidden');
+        moon.classList.add('hidden');
+      } else {
+        html.classList.remove('dark');
+        sun.classList.add('hidden');
+        moon.classList.remove('hidden');
+      }
+      localStorage.setItem(THEME_KEY, theme);
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved) {
+        applyTheme(saved);
+      } else {
+        applyTheme('light');
+      }
+    }
+
+    // =========================================================================
+    // RENDERIZADO DE FILTROS Y TABLERO
+    // =========================================================================
+    function renderCollectionsBar() {
+      const bar = document.getElementById('collectionFilterBar');
+      const select = document.getElementById('itemCollection');
+      const allCols = ['Todas', ...COLLECTIONS];
+
+      bar.innerHTML = allCols.map(col => {
+        const active = state.activeCollection === col;
+        const cls = active
+          ? 'bg-[#2B2825] text-[#F7F5F0] border-[#2B2825] dark:bg-[#F0ECE4] dark:text-[#1C1A18] dark:border-[#F0ECE4]'
+          : 'bg-stoneSurface text-stoneInk border-stoneBorder hover:bg-[#EFECE6] dark:bg-darkSurface dark:text-darkInk dark:border-darkBorder dark:hover:bg-[#312D28]';
+        return `<button data-col="${escapeHtml(col)}" class="col-pill shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${cls}">${escapeHtml(col)}</button>`;
+      }).join('');
+
+      bar.querySelectorAll('.col-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeCollection = btn.dataset.col;
+          renderAll();
+        });
+      });
+
+      // Actualizar select del modal
+      select.innerHTML = COLLECTIONS.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+    }
+
+    function renderTypePills() {
+      document.querySelectorAll('.type-pill').forEach(btn => {
+        const active = state.activeType === btn.dataset.type;
+        btn.className = `type-pill shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition ${
+          active
+            ? 'bg-[#E5DFD3] text-[#2B2825] dark:bg-[#3B352F] dark:text-[#F0ECE4]'
+            : 'text-stoneMuted hover:bg-[#EFECE6] hover:text-stoneInk dark:text-darkMuted dark:hover:bg-[#2C2824] dark:hover:text-darkInk'
+        }`;
+      });
+    }
+
+    function renderTagsBar() {
+      const bar = document.getElementById('tagsFilterBar');
+      const counts = {};
+      state.items.forEach(it => {
+        (it.tags || []).forEach(t => {
+          const clean = t.trim().toLowerCase();
+          if (clean) counts[clean] = (counts[clean] || 0) + 1;
+        });
+      });
+      const topTags = Object.entries(counts)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 6)
+        .map(([tag]) => tag);
+
+      bar.innerHTML = topTags.map(tag => {
+        const active = state.activeTag === tag;
+        return `<button data-tag="${escapeHtml(tag)}" class="tag-pill shrink-0 rounded-full border px-2.5 py-1 text-[11px] transition ${
+          active
+            ? 'border-[#2B2825] bg-[#2B2825] text-[#F7F5F0] dark:border-[#F0ECE4] dark:bg-[#F0ECE4] dark:text-[#1C1A18]'
+            : 'border-stoneBorder/80 bg-transparent text-stoneMuted hover:border-[#B6ADA0] hover:text-stoneInk dark:border-darkBorder dark:text-darkMuted dark:hover:text-darkInk'
+        }">#${escapeHtml(tag)}</button>`;
+      }).join('');
+
+      bar.querySelectorAll('.tag-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.tag;
+          state.activeTag = state.activeTag === t ? null : t;
+          renderAll();
+        });
+      });
+    }
+
+    function getFilteredItems() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return state.items
+        .filter(item => {
+          if (state.activeCollection !== 'Todas' && item.collection !== state.activeCollection) return false;
+          if (state.activeType !== 'all' && item.type !== state.activeType) return false;
+          if (state.activeTag && !(item.tags || []).map(t => t.toLowerCase()).includes(state.activeTag)) return false;
+          if (q) {
+            const haystack = [
+              item.title,
+              item.author,
+              item.url,
+              item.note,
+              stripHtml(item.content),
+              (item.tags || []).join(' '),
+              item.collection
+            ].join(' ').toLowerCase();
+            return haystack.includes(q);
+          }
+          return true;
+        })
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    }
+
+    function buildCardHtml(item) {
+      const tagsHtml = (item.tags || []).slice(0, 3).map(t =>
+        `<span class="rounded-full bg-black/[0.04] px-2 py-0.5 text-[10px] text-stoneMuted dark:bg-white/[0.06] dark:text-darkMuted">#${escapeHtml(t)}</span>`
+      ).join('');
+
+      const footerHtml = `
+        <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex flex-wrap items-center gap-1">${tagsHtml}</div>
+          <span class="text-[10px] text-stoneMuted/80 dark:text-darkMuted/80">${escapeHtml(formatDate(item.createdAt))}</span>
+        </div>
+      `;
+
+      // 1. FOTO
+      if (item.type === 'photo') {
+        const img = item.imageUrl || 'https://placehold.co/800x600/E8E4DC/78726A?text=Imagen';
+        return `
+          <article data-id="${item.id}" class="masonry-item alba-card cursor-pointer overflow-hidden rounded-2xl border border-stoneBorder bg-stoneSurface dark:border-darkBorder dark:bg-darkSurface">
+            <div class="relative overflow-hidden bg-[#EAE5DC] dark:bg-[#2F2B26]">
+              <img src="${escapeHtml(img)}" alt="${escapeHtml(item.title || 'Fotografía')}" loading="lazy"
+                   onerror="this.src='https://placehold.co/800x600/E8E4DC/78726A?text=Sin+vista+previa'"
+                   class="w-full object-cover transition duration-500 hover:scale-[1.02]" />
+            </div>
+            <div class="p-4">
+              ${item.title ? `<h3 class="font-sans text-sm font-medium leading-snug text-stoneInk dark:text-darkInk">${escapeHtml(item.title)}</h3>` : ''}
+              ${item.content ? `<p class="mt-1.5 text-xs leading-relaxed text-stoneMuted dark:text-darkMuted">${escapeHtml(stripHtml(item.content))}</p>` : ''}
+              ${footerHtml}
+            </div>
+          </article>
+        `;
+      }
+
+      // 2. ENLACE (TÍTULO COMPLETO SIN RECORTAR)
+      if (item.type === 'link') {
+        const domain = item.url ? getDomain(item.url) : '';
+        return `
+          <article data-id="${item.id}" class="masonry-item alba-card cursor-pointer overflow-hidden rounded-2xl border border-stoneBorder bg-stoneSurface dark:border-darkBorder dark:bg-darkSurface">
+            ${item.imageUrl ? `
+              <div class="overflow-hidden bg-[#EAE5DC] dark:bg-[#2F2B26]">
+                <img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.title || 'Enlace')}" loading="lazy"
+                     onerror="this.parentElement.style.display='none'"
+                     class="max-h-56 w-full object-cover" />
+              </div>
+            ` : ''}
+            <div class="p-4">
+              <div class="mb-2 flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.1em] text-stoneMuted dark:text-darkMuted">
+                <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                <span>${escapeHtml(domain || 'Enlace')}</span>
+              </div>
+              <h3 class="font-serif text-lg font-medium leading-snug text-stoneInk dark:text-darkInk">${escapeHtml(item.title || item.url)}</h3>
+              ${item.content ? `<p class="mt-2 text-xs leading-relaxed text-stoneMuted dark:text-darkMuted">${escapeHtml(stripHtml(item.content))}</p>` : ''}
+              ${footerHtml}
+            </div>
+          </article>
+        `;
+      }
+
+      // 3. CITA CON ENLACE / LIBRO
+      if (item.type === 'quote') {
+        const toneCls = TONE_CLASSES[item.tone] || TONE_CLASSES.cream;
+        return `
+          <article data-id="${item.id}" class="masonry-item alba-card cursor-pointer rounded-2xl border p-5 ${toneCls}">
+            <div class="mb-3 flex items-center justify-between text-[10px] uppercase tracking-[0.12em] text-stoneMuted dark:text-darkMuted">
+              <span>Cita</span>
+              ${item.url ? `<span>${escapeHtml(getDomain(item.url))} ↗</span>` : ''}
+            </div>
+            <div class="rich-content font-serif text-[19px] font-normal leading-[1.52] text-stoneInk dark:text-darkInk">
+              ${item.content || ''}
+            </div>
+            ${item.author ? `
+              <p class="mt-4 border-t border-black/[0.06] pt-3 text-xs font-medium text-stoneMuted dark:border-white/[0.08] dark:text-darkMuted">
+                — ${escapeHtml(item.author)}
+              </p>
+            ` : ''}
+            ${item.note ? `<p class="mt-2 text-xs italic leading-relaxed text-stoneMuted/90 dark:text-darkMuted/90">${escapeHtml(item.note)}</p>` : ''}
+            ${footerHtml}
+          </article>
+        `;
+      }
+
+      // 4. TEXTO SUELTO / IDEA
+      const toneCls = TONE_CLASSES[item.tone] || TONE_CLASSES.cream;
+      return `
+        <article data-id="${item.id}" class="masonry-item alba-card cursor-pointer rounded-2xl border p-5 ${toneCls}">
+          <div class="mb-2.5 text-[10px] uppercase tracking-[0.12em] text-stoneMuted dark:text-darkMuted">Nota</div>
+          ${item.title ? `<h3 class="mb-2 font-serif text-xl font-medium leading-snug text-stoneInk dark:text-darkInk">${escapeHtml(item.title)}</h3>` : ''}
+          <div class="rich-content font-serif text-[15.5px] leading-relaxed text-stoneInk/90 dark:text-darkInk/90">
+            ${item.content || ''}
+          </div>
+          ${footerHtml}
+        </article>
+      `;
+    }
+
+    function renderBoard() {
+      const grid = document.getElementById('boardGrid');
+      const empty = document.getElementById('emptyState');
+      const countEl = document.getElementById('resultsCount');
+      const clearBtn = document.getElementById('clearFiltersBtn');
+
+      const filtered = getFilteredItems();
+      countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'elemento' : 'elementos'}`;
+
+      const hasFilters = state.activeCollection !== 'Todas' || state.activeType !== 'all' || state.activeTag || state.searchQuery.trim();
+      clearBtn.classList.toggle('hidden', !hasFilters);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        empty.classList.add('flex');
+      } else {
+        empty.classList.add('hidden');
+        empty.classList.remove('flex');
+        grid.innerHTML = filtered.map(buildCardHtml).join('');
+        grid.querySelectorAll('.alba-card').forEach(card => {
+          card.addEventListener('click', () => openDetailModal(card.dataset.id));
+        });
+      }
+    }
+
+    function renderAll() {
+      renderCollectionsBar();
+      renderTypePills();
+      renderTagsBar();
+      renderBoard();
+    }
+
+    // =========================================================================
+    // MODAL: AÑADIR / EDITAR
+    // =========================================================================
+    function updateModalFieldsForKind(kind) {
+      state.modalKind = kind;
+      document.querySelectorAll('.kind-btn').forEach(btn => {
+        const active = btn.dataset.kind === kind;
+        btn.className = `kind-btn flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-medium transition ${
+          active
+            ? 'border-[#2B2825] bg-[#2B2825] text-[#F7F5F0] dark:border-[#F0ECE4] dark:bg-[#F0ECE4] dark:text-[#1C1A18]'
+            : 'border-stoneBorder bg-white/50 text-stoneMuted hover:bg-[#EFECE6] hover:text-stoneInk dark:border-darkBorder dark:bg-darkBg/40 dark:text-darkMuted dark:hover:bg-[#312D28]'
+        }`;
+      });
+
+      const show = (id, cond) => document.getElementById(id).classList.toggle('hidden', !cond);
+      show('fieldUrlWrap', kind === 'link' || kind === 'quote');
+      show('fieldImageWrap', kind === 'photo' || kind === 'link');
+      show('fieldAuthorWrap', kind === 'quote');
+      show('fieldNoteWrap', kind === 'quote');
+      show('fieldToneWrap', kind === 'quote' || kind === 'note');
+
+      const labelMap = {
+        photo: 'Pie de foto o nota breve',
+        link: 'Resumen o por qué te interesó',
+        quote: 'Texto de la cita',
+        note: 'Contenido de tu nota'
+      };
+      document.getElementById('contentLabel').textContent = labelMap[kind] || 'Texto';
+    }
+
+    function updateToneSelection(tone) {
+      state.modalTone = tone;
+      document.querySelectorAll('.tone-dot').forEach(dot => {
+        if (dot.dataset.tone === tone) {
+          dot.classList.add('ring-2', 'ring-[#2B2825]', 'dark:ring-[#F0ECE4]');
+        } else {
+          dot.classList.remove('ring-2', 'ring-[#2B2825]', 'dark:ring-[#F0ECE4]');
+        }
+      });
+    }
+
+    function openItemModal(itemToEdit = null) {
+      const modal = document.getElementById('itemModal');
+      const form = document.getElementById('itemForm');
+      form.reset();
+      state.uploadedImageData = null;
+      document.getElementById('imagePreviewWrap').classList.add('hidden');
+      document.getElementById('itemContentEditor').innerHTML = '';
+
+      if (itemToEdit) {
+        document.getElementById('itemModalTitle').textContent = 'Editar tarjeta';
+        document.getElementById('editItemId').value = itemToEdit.id;
+        updateModalFieldsForKind(itemToEdit.type);
+        updateToneSelection(itemToEdit.tone || 'cream');
+        document.getElementById('itemTitle').value = itemToEdit.title || '';
+        document.getElementById('itemUrl').value = itemToEdit.url || '';
+        document.getElementById('itemImageUrl').value = (itemToEdit.imageUrl && !itemToEdit.imageUrl.startsWith('data:')) ? itemToEdit.imageUrl : '';
+        if (itemToEdit.imageUrl) {
+          if (itemToEdit.imageUrl.startsWith('data:')) state.uploadedImageData = itemToEdit.imageUrl;
+          document.getElementById('imagePreview').src = itemToEdit.imageUrl;
+          document.getElementById('imagePreviewWrap').classList.remove('hidden');
+        }
+        document.getElementById('itemAuthor').value = itemToEdit.author || '';
+        document.getElementById('itemContentEditor').innerHTML = itemToEdit.content || '';
+        document.getElementById('itemNote').value = itemToEdit.note || '';
+        document.getElementById('itemCollection').value = itemToEdit.collection || COLLECTIONS[0];
+        document.getElementById('itemTags').value = (itemToEdit.tags || []).join(', ');
+      } else {
+        document.getElementById('itemModalTitle').textContent = 'Añadir al tablero';
+        document.getElementById('editItemId').value = '';
+        updateModalFieldsForKind('quote');
+        updateToneSelection('cream');
+        document.getElementById('itemCollection').value =
+          state.activeCollection !== 'Todas' ? state.activeCollection : COLLECTIONS[0];
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeItemModal() {
+      const modal = document.getElementById('itemModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // MODAL: DETALLE / LECTURA
+    // =========================================================================
+    function openDetailModal(id) {
+      const item = state.items.find(x => x.id === id);
+      if (!item) return;
+      state.detailItemId = id;
+
+      document.getElementById('detailMetaTop').innerHTML = `
+        <span class="rounded-full bg-[#EFECE6] px-2.5 py-0.5 text-[11px] font-medium text-stoneInk dark:bg-[#312D28] dark:text-darkInk">${TYPE_LABELS[item.type] || 'Tarjeta'}</span>
+        <span>·</span>
+        <span>${escapeHtml(item.collection)}</span>
+        <span>·</span>
+        <span>${escapeHtml(formatDate(item.createdAt))}</span>
+      `;
+
+      const body = document.getElementById('detailContentBody');
+      const tagsHtml = (item.tags || []).map(t =>
+        `<span class="rounded-full border border-stoneBorder px-2.5 py-1 text-xs text-stoneMuted dark:border-darkBorder dark:text-darkMuted">#${escapeHtml(t)}</span>`
+      ).join('');
+
+      body.innerHTML = `
+        ${item.imageUrl ? `
+          <div class="mb-5 overflow-hidden rounded-2xl border border-stoneBorder dark:border-darkBorder">
+            <img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.title || '')}"
+                 onerror="this.parentElement.style.display='none'"
+                 class="max-h-[420px] w-full object-cover" />
+          </div>
+        ` : ''}
+
+        ${item.title ? `<h2 class="font-serif text-2xl sm:text-3xl font-medium leading-snug text-stoneInk dark:text-darkInk">${escapeHtml(item.title)}</h2>` : ''}
+
+        ${item.content ? `
+          <div class="rich-content mt-4 font-serif text-lg leading-relaxed text-stoneInk/95 dark:text-darkInk/95">
+            ${item.content}
+          </div>
+        ` : ''}
+
+        ${item.author ? `<p class="mt-5 text-sm font-medium text-stoneMuted dark:text-darkMuted">— ${escapeHtml(item.author)}</p>` : ''}
+
+        ${item.note ? `
+          <div class="mt-5 rounded-2xl border border-stoneBorder/70 bg-stoneBg/70 p-4 text-sm italic leading-relaxed text-stoneMuted dark:border-darkBorder dark:bg-darkBg/50 dark:text-darkMuted">
+            ${escapeHtml(item.note)}
+          </div>
+        ` : ''}
+
+        ${item.url ? `
+          <div class="mt-6">
+            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 rounded-full border border-stoneBorder bg-stoneBg px-4 py-2 text-xs font-medium text-stoneInk transition hover:bg-[#EFECE6] dark:border-darkBorder dark:bg-darkBg dark:text-darkInk dark:hover:bg-[#312D28]">
+              <span>Abrir enlace original (${escapeHtml(getDomain(item.url))})</span>
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </a>
+          </div>
+        ` : ''}
+
+        ${tagsHtml ? `<div class="mt-6 flex flex-wrap gap-2">${tagsHtml}</div>` : ''}
+      `;
+
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      state.detailItemId = null;
+    }
+
+    // =========================================================================
+    // EVENTOS E INICIALIZACIÓN
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      loadItems();
+      renderAll();
+
+      // Tema
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.contains('dark');
+        applyTheme(isDark ? 'light' : 'dark');
+      });
+
+      // Búsqueda sincronizada desktop y móvil
+      const sDesk = document.getElementById('searchInputDesktop');
+      const sMob = document.getElementById('searchInputMobile');
+      const syncSearch = (val) => {
+        state.searchQuery = val;
+        sDesk.value = val;
+        sMob.value = val;
+        renderBoard();
+        document.getElementById('clearFiltersBtn').classList.toggle(
+          'hidden',
+          !(state.activeCollection !== 'Todas' || state.activeType !== 'all' || state.activeTag || state.searchQuery.trim())
+        );
+      };
+      sDesk.addEventListener('input', e => syncSearch(e.target.value));
+      sMob.addEventListener('input', e => syncSearch(e.target.value));
+
+      // Filtros por tipo
+      document.querySelectorAll('.type-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeType = btn.dataset.type;
+          renderAll();
+        });
+      });
+
+      // Reset filtros
+      const resetFilters = () => {
+        state.activeCollection = 'Todas';
+        state.activeType = 'all';
+        state.activeTag = null;
+        syncSearch('');
+        renderAll();
+      };
+      document.getElementById('clearFiltersBtn').addEventListener('click', resetFilters);
+      document.getElementById('emptyResetBtn').addEventListener('click', resetFilters);
+      document.getElementById('brandResetBtn').addEventListener('click', resetFilters);
+
+      // Abrir modal añadir
+      document.getElementById('openAddBtnHeader').addEventListener('click', () => openItemModal());
+      document.getElementById('openAddBtnFab').addEventListener('click', () => openItemModal());
+      document.getElementById('emptyAddBtn').addEventListener('click', () => openItemModal());
+      document.getElementById('closeItemModalBtn').addEventListener('click', closeItemModal);
+      document.getElementById('cancelItemModalBtn').addEventListener('click', closeItemModal);
+
+      // Selector tipo en modal
+      document.querySelectorAll('.kind-btn').forEach(btn => {
+        btn.addEventListener('click', () => updateModalFieldsForKind(btn.dataset.kind));
+      });
+
+      // Selector tono en modal
+      document.querySelectorAll('.tone-dot').forEach(dot => {
+        dot.addEventListener('click', () => updateToneSelection(dot.dataset.tone));
+      });
+
+      // Toolbar editor enriquecido
+      document.querySelectorAll('.fmt-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          document.getElementById('itemContentEditor').focus();
+          document.execCommand(btn.dataset.cmd, false, null);
+        });
+      });
+
+      // Subir imagen local -> DataURL
+      document.getElementById('itemImageFile').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          state.uploadedImageData = reader.result;
+          document.getElementById('imagePreview').src = reader.result;
+          document.getElementById('imagePreviewWrap').classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('itemImageUrl').addEventListener('input', (e) => {
+        const val = e.target.value.trim();
+        if (val) {
+          state.uploadedImageData = null;
+          document.getElementById('imagePreview').src = val;
+          document.getElementById('imagePreviewWrap').classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('removeImageBtn').addEventListener('click', () => {
+        state.uploadedImageData = null;
+        document.getElementById('itemImageUrl').value = '';
+        document.getElementById('itemImageFile').value = '';
+        document.getElementById('imagePreviewWrap').classList.add('hidden');
+      });
+
+      // Guardar tarjeta (Nueva o Editada)
+      document.getElementById('itemForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('editItemId').value;
+        const title = document.getElementById('itemTitle').value.trim();
+        const url = document.getElementById('itemUrl').value.trim();
+        const imageUrlInput = document.getElementById('itemImageUrl').value.trim();
+        const finalImage = state.uploadedImageData || imageUrlInput || '';
+        const author = document.getElementById('itemAuthor').value.trim();
+        const content = document.getElementById('itemContentEditor').innerHTML.trim();
+        const note = document.getElementById('itemNote').value.trim();
+        const collection = document.getElementById('itemCollection').value || COLLECTIONS[0];
+        const tagsRaw = document.getElementById('itemTags').value;
+        const tags = tagsRaw.split(',').map(t => t.trim().replace(/^#/, '').toLowerCase()).filter(Boolean);
+
+        if (!title && !url && !finalImage && !stripHtml(content).trim()) {
+          showToast('Añade al menos un texto, enlace o imagen');
+          return;
+        }
+
+        if (editId) {
+          const idx = state.items.findIndex(x => x.id === editId);
+          if (idx !== -1) {
+            state.items[idx] = {
+              ...state.items[idx],
+              type: state.modalKind,
+              title, url, imageUrl: finalImage, author, content, note,
+              tone: state.modalTone, collection, tags
+            };
+          }
+          showToast('Tarjeta actualizada');
+        } else {
+          state.items.unshift({
+            id: 'alba-' + Date.now(),
+            type: state.modalKind,
+            title, url, imageUrl: finalImage, author, content, note,
+            tone: state.modalTone, collection, tags,
+            createdAt: Date.now()
+          });
+          showToast('Guardado en tu tablero');
+        }
+
+        saveItems();
+        closeItemModal();
+        renderAll();
+      });
+
+      // Modal Detalle: cerrar, editar, eliminar
+      document.getElementById('closeDetailModalBtn').addEventListener('click', closeDetailModal);
+      document.getElementById('detailEditBtn').addEventListener('click', () => {
+        const item = state.items.find(x => x.id === state.detailItemId);
+        if (!item) return;
+        closeDetailModal();
+        openItemModal(item);
+      });
+      document.getElementById('detailDeleteBtn').addEventListener('click', () => {
+        const id = state.detailItemId;
+        if (!id) return;
+        state.items = state.items.filter(x => x.id !== id);
+        saveItems();
+        closeDetailModal();
+        renderAll();
+        showToast('Tarjeta eliminada');
+      });
+
+      // Modal Gestión / Respaldo
+      const manageModal = document.getElementById('manageModal');
+      document.getElementById('openManageBtn').addEventListener('click', () => {
+        document.getElementById('statsTotalCards').textContent = state.items.length;
+        manageModal.classList.remove('hidden');
+        manageModal.classList.add('flex');
+      });
+      document.getElementById('closeManageModalBtn').addEventListener('click', () => {
+        manageModal.classList.add('hidden');
+        manageModal.classList.remove('flex');
+      });
+
+      // Exportar JSON
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state.items, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `alba-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('Copia de seguridad descargada');
+      });
+
+      // Importar JSON
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imported = JSON.parse(reader.result);
+            if (!Array.isArray(imported)) throw new Error('Formato inválido');
+            state.items = imported;
+            saveItems();
+            renderAll();
+            document.getElementById('statsTotalCards').textContent = state.items.length;
+            showToast('Copia importada con éxito');
+          } catch {
+            showToast('El archivo JSON no es válido');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Restaurar ejemplos
+      document.getElementById('restoreDemoBtn').addEventListener('click', () => {
+        state.items = [...DEMO_ITEMS];
+        saveItems();
+        renderAll();
+        document.getElementById('statsTotalCards').textContent = state.items.length;
+        showToast('Ejemplos restaurados');
+      });
+
+      // Cerrar modales al hacer clic fuera
+      [document.getElementById('itemModal'), document.getElementById('detailModal'), manageModal].forEach(overlay => {
+        overlay.addEventListener('click', (e) => {
+          if (e.target === overlay) {
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

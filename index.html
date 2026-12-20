@@ -1441,23 +1441,36 @@
       });
     });
   </script>
-  <script>
-  (function () {
-    const params = new URLSearchParams(window.location.search);
-    const sharedUrl = params.get('url');
-    if (!sharedUrl) return;
+  
+     <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const sharedUrl = params.get('url');
+      if (!sharedUrl) return;
 
-    window.addEventListener('DOMContentLoaded', () => {
-      const urlInput = document.querySelector('input[type="url"], input[name*="url" i], #url, #cardUrl');
-      const addBtn = document.querySelector('[data-open-add], #openAddModal, .add-btn');
-      if (addBtn) addBtn.click();
-      if (urlInput) {
-        urlInput.value = sharedUrl;
-        urlInput.dispatchEvent(new Event('input', { bubbles: true }));
-      }
-      history.replaceState({}, '', window.location.pathname);
-    });
-  })();
-</script>
+      window.addEventListener('DOMContentLoaded', () => {
+        // 1. Abrimos el modal con tu botón real
+        const addBtn = document.getElementById('openAddBtnHeader');
+        if (addBtn) addBtn.click();
+
+        // 2. Cambiamos el tipo a "Enlace" (si prefieres "Cita + Link", borra estas 2 líneas)
+        const linkKindBtn = document.querySelector('.kind-btn[data-kind="link"]');
+        if (linkKindBtn) linkKindBtn.click();
+
+        // 3. Rellenamos tu campo real de URL
+        const urlInput = document.getElementById('itemUrl');
+        if (urlInput) {
+          urlInput.value = sharedUrl;
+        }
+
+        // 4. Ponemos el foco en el título para que solo tengas que escribirlo
+        const titleInput = document.getElementById('itemTitle');
+        if (titleInput) titleInput.focus();
+
+        // 5. Limpiamos la barra de direcciones
+        history.replaceState({}, '', window.location.pathname);
+      });
+    })();
+  </script>   
 </body>
 </html>
